@@ -1,0 +1,8 @@
+# PD-Fonts — lizenziert. Fonts WERDEN ins Repo committet (reproduzierbarer Clone).
+# UPDATE 2026-07-01 (Jan): frühere „nicht öffentlich pushen"-Restriktion ist AUFGEHOBEN —
+# PD-Fonts/Designs dürfen auf (auch öffentlichen) Websites genutzt werden.
+# Provenienz + Lizenzen: siehe README.md in diesem Ordner.
+
+# Temporäre Download-Reste nicht committen:
+_incoming/
+.DS_Store

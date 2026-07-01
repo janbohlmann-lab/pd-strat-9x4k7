@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pets Deli — CAC senken & Umsatz steigern</title>
+<link rel="stylesheet" href="pd-brand.css">
+<style>
+  /* ---- self-contained fallback so we NEVER fall back to serif if pd-brand.css is late ---- */
+  :root{
+    --pd-blue:#19335A; --pd-pink:#E48091; --pd-light:#A4BEE4; --pd-white:#fff;
+    --pd-secondary:#5B6B7F; --pd-radius:16px;
+    --pd-dog-main:#44BBD3; --pd-dog-dark:#267E9E; --pd-dog-highlight:#F1BFC8;
+    --pd-cat-main:#C7ABDA; --pd-cat-dark:#835FA3; --pd-cat-highlight:#FBA666;
+    --pd-font-headline:'Mindset Slim','Fredoka','Roboto',system-ui,sans-serif;
+    --pd-font-body:'Roboto',system-ui,-apple-system,Segoe UI,sans-serif;
+    --good:#2E8B6F; --warn:#D98A2B; --bad:#C0504D;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#EEF2F8;color:var(--pd-blue);font-family:var(--pd-font-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 90px}
+  a{color:var(--pd-pink)}
+  /* ---- cover ---- */
+  .cover{background:var(--pd-blue);color:#fff;border-radius:0 0 28px 28px;padding:38px clamp(20px,5vw,60px) 52px;position:relative;overflow:hidden}
+  .cover .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cover .topbar img{height:34px}
+  .badge{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pd-light);border:1px solid rgba(164,190,228,.5);padding:5px 11px;border-radius:999px}
+  .cover h1{font-family:var(--pd-font-headline);text-transform:uppercase;line-height:.94;font-weight:400;
+    font-size:clamp(38px,7.5vw,82px);margin:34px 0 10px;max-width:14ch}
+  .cover h1 .rib{background:var(--pd-pink);color:#fff;padding:0 .18em;border-radius:6px;display:inline-block}
+  .cover .sub{color:var(--pd-light);max-width:60ch;font-size:clamp(15px,2vw,19px)}
+  .cover .meta{margin-top:22px;font-size:13px;color:var(--pd-light);display:flex;gap:18px;flex-wrap:wrap}
+  .cover .paw{position:absolute;right:-40px;bottom:-50px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(228,128,145,.35),transparent 60%)}
+  /* ---- sections ---- */
+  section{background:#fff;border-radius:var(--pd-radius);padding:clamp(22px,3.5vw,40px);margin-top:22px;box-shadow:0 1px 3px rgba(25,51,90,.06)}
+  .kicker{font-family:var(--pd-font-headline);text-transform:uppercase;letter-spacing:.02em;color:var(--pd-pink);font-size:14px;margin:0 0 4px}
+  h2{font-family:var(--pd-font-headline);text-transform:uppercase;font-weight:400;line-height:1;font-size:clamp(26px,4.2vw,42px);margin:0 0 18px;color:var(--pd-blue)}
+  h3{font-size:20px;margin:26px 0 8px;color:var(--pd-blue)}
+  h4{font-size:16px;margin:18px 0 6px;color:var(--pd-blue)}
+  p{margin:0 0 12px}
+  strong{font-weight:900}
+  .lede{font-size:18px}
+  .muted{color:var(--pd-secondary)}
+  small{color:var(--pd-secondary)}
+  ul{margin:6px 0 14px;padding-left:20px}
+  li{margin:5px 0}
+  /* ---- KPI cards ---- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:8px 0 6px}
+  .kpi{background:#F4F7FC;border-radius:14px;padding:16px}
+  .kpi .n{font-family:var(--pd-font-headline);font-size:30px;line-height:1;color:var(--pd-blue)}
+  .kpi .l{font-size:12.5px;color:var(--pd-secondary);margin-top:7px}
+  .kpi .t{font-size:12px;margin-top:6px;font-weight:900}
+  .up{color:var(--bad)} .down{color:var(--bad)} .ok{color:var(--good)}
+  /* ---- callouts ---- */
+  .call{border-left:5px solid var(--pd-pink);background:#FCF1F3;border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+  .call.blue{border-color:var(--pd-blue);background:#EEF2F8}
+  .call.dog{border-color:var(--pd-dog-main);background:#EAF8FB}
+  .call.cat{border-color:var(--pd-cat-dark);background:#F3ECF7}
+  .call.good{border-color:var(--good);background:#EAF5F1}
+  .call .h{font-weight:900;margin-bottom:3px}
+  /* ---- tables ---- */
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  .tbl th,.tbl td{padding:8px 10px;text-align:left;border-bottom:1px solid #E3EAF3}
+  .tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--pd-secondary);font-weight:900}
+  .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tbl tr.hi td{background:#FCF1F3;font-weight:900}
+  .tbl tr.hg td{background:#EAF5F1}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900}
+  .pill.bad{background:#F7DEDC;color:var(--bad)} .pill.good{background:#DDF0E8;color:var(--good)} .pill.warn{background:#F8ECD7;color:var(--warn)}
+  /* ---- bar chart (CSS) ---- */
+  .bars{margin:16px 0 6px;font-size:13px}
+  .bar{display:grid;grid-template-columns:170px 1fr 66px;align-items:center;gap:10px;margin:6px 0}
+  .bar .lab{color:var(--pd-blue);font-weight:700}
+  .bar .track{background:#EDF1F7;border-radius:7px;height:22px;position:relative;overflow:hidden}
+  .bar .fill{height:100%;border-radius:7px}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:900}
+  .be{position:relative;height:14px;margin:2px 0 10px}
+  .be .line{position:absolute;top:-6px;bottom:-170px;border-left:2px dashed var(--pd-secondary)}
+  .be .txt{position:absolute;font-size:11px;color:var(--pd-secondary);transform:translateX(4px)}
+  /* trend chart */
+  .trend{display:flex;align-items:flex-end;gap:3px;height:150px;margin:14px 0 4px;border-bottom:1px solid #E3EAF3;padding-bottom:0}
+  .trend{align-items:stretch}
+  .trend .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+  .trend .b1{width:70%;background:var(--pd-blue);border-radius:3px 3px 0 0;opacity:.85}
+  .trend .xl{font-size:9px;color:var(--pd-secondary);margin-top:3px;transform:rotate(-40deg);white-space:nowrap;transform-origin:top left}
+  /* proposals */
+  .prop{border:1px solid #E3EAF3;border-radius:14px;padding:18px 20px;margin:14px 0;position:relative}
+  .prop .rank{position:absolute;top:-12px;left:16px;background:var(--pd-blue);color:#fff;font-family:var(--pd-font-headline);font-size:15px;padding:3px 11px;border-radius:8px}
+  .prop h4{margin:8px 0 4px;font-size:18px}
+  .prop .why{font-size:14px;margin:6px 0}
+  .prop .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;background:#EEF2F8;color:var(--pd-secondary)}
+  .tag.imp{background:#DDF0E8;color:var(--good)} .tag.eff{background:#F8ECD7;color:var(--warn)} .tag.asset{background:#E7EEFA;color:var(--pd-blue)}
+  .thrust{border-radius:14px;padding:4px 0 2px;margin-top:26px}
+  .thrust .htag{display:inline-block;font-family:var(--pd-font-headline);text-transform:uppercase;font-size:20px;color:#fff;padding:6px 14px;border-radius:10px}
+  .t-realloc .htag{background:var(--pd-blue)} .t-retain .htag{background:var(--pd-dog-dark)} .t-raise .htag{background:var(--pd-cat-dark)}
+  /* matrix */
+  .matrix{position:relative;height:380px;border:1px solid #E3EAF3;border-radius:14px;margin:16px 0;background:
+    linear-gradient(90deg,rgba(46,139,111,.05),rgba(46,139,111,.12))}
+  .matrix .axis{position:absolute;font-size:11px;color:var(--pd-secondary);font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+  .matrix .ax-x{bottom:6px;right:12px} .matrix .ax-y{top:8px;left:10px;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .matrix .q{position:absolute;font-size:10px;color:#98a6ba;text-transform:uppercase;letter-spacing:.08em}
+  .dot{position:absolute;transform:translate(-50%,50%);background:var(--pd-blue);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(25,51,90,.25)}
+  .dot.r{background:var(--pd-blue)} .dot.t{background:var(--pd-dog-dark)} .dot.g{background:var(--pd-cat-dark)}
+  .mid{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #cfd8e6}
+  .midh{position:absolute;top:50%;left:0;right:0;border-top:1px dashed #cfd8e6}
+  /* steps */
+  .steps{counter-reset:s;padding:0;list-style:none;margin:12px 0}
+  .steps li{position:relative;padding-left:40px;margin:12px 0}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;background:var(--pd-pink);color:#fff;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+  footer{margin-top:30px;color:var(--pd-secondary);font-size:13px;text-align:center}
+  .src{font-size:12.5px;color:var(--pd-secondary)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:720px){.two{grid-template-columns:1fr}.bar{grid-template-columns:120px 1fr 56px}}
+  @media print{body{background:#fff}section{box-shadow:none;border:1px solid #E3EAF3;break-inside:avoid}.cover{border-radius:0}}
+</style>
+</head>
+<body class="pd">
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="topbar">
+    <img src="assets/logo/PetsDeli_logo_classic_white.svg" alt="Pets Deli">
+    <span class="badge">Vertraulich · Intern</span>
+  </div>
+  <h1>CAC senken.<br><span class="rib">Umsatz</span> steigern.</h1>
+  <p class="sub">Ein datenbasierter Wachstumsplan — hergeleitet aus dem Snowflake-DWH (Metabase),
+  verifizierten Markt-Benchmarks und dem internen Strategiestand. Drei Stoßrichtungen, priorisiert nach Wirkung × Aufwand.</p>
+  <div class="meta">
+    <span>Erstellt: 01.07.2026 · Agent K (COO-Analyse)</span>
+    <span>Datenstand DWH: Juli 2026</span>
+    <span>Vorlage für: Strategie-Review Berlin, 03.07.2026</span>
+  </div>
+  <div class="paw"></div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ TL;DR ============ -->
+<section>
+  <p class="kicker">Das Wichtigste zuerst</p>
+  <h2>Die Kernthese</h2>
+  <p class="lede">Der deutsche Tierfuttermarkt ist <strong>flach</strong> (Fertignahrung +0,3 %), die Haustierpopulation
+  <strong>schrumpft</strong>, und Paid-Akquise wird <strong>teurer</strong> — unser Blended-Media-CAC ist seit Jan 2025 um
+  ~33 % gestiegen, die Neukundenzahl pro Quartal um ~28 % gefallen. Wachstum kann daher <strong>nicht</strong> aus mehr Volumen
+  im teuren Paid-Kanal kommen. Es kommt aus drei Hebeln, die die Daten eindeutig stützen:</p>
+  <div class="two">
+    <div>
+      <div class="call blue"><span class="h">① REALLOCATE — Akquise-Mix reparieren</span>
+      Facebook &amp; TikTok holen selbst nach 360 Tagen nur <strong>32–37 %</strong> ihrer Akquisekosten als Deckungsbeitrag
+      zurück. Budget in die profitablen Kanäle (Micro-Influencer, Referral, earned/owned) umschichten → senkt Blended-CAC <em>ohne</em> Umsatzverlust.</div>
+      <div class="call dog"><span class="h">② RETAIN — LTV heben statt neu kaufen</span>
+      Abo-Erstkunden bringen <strong>1,78×</strong> Deckungsbeitrag (€117 vs €66), aber nur ~12 % starten im Abo, und der Abo-Churn
+      ist brutal (Ø 114 Tage). Onboarding, Abo-Attachment &amp; Intervall-Fit heben LTV:CAC — komplett ohne Mehr-Spend.</div>
+    </div>
+    <div>
+      <div class="call cat"><span class="h">③ RAISE — mehr Umsatz pro Kunde</span>
+      Supplement-Attach liegt bei <strong>3,2 %</strong> (Markt +5–7 % p.a.), die Katze wird stark akquiriert aber ~35 %
+      schlechter monetarisiert. Cross-Sell, AOV-Mechanik &amp; das Katzensegment sind der Umsatzhebel im flachen Markt.</div>
+      <div class="call good"><span class="h">Der Rückenwind</span>
+      Die profitablen Hebel sind bereits gebaut: Knowly-Knowledge-Graph, 49.142 Volltext-Reviews, Micro-Influencer-Pipeline,
+      MMP-Lead-Tools, DUX-Empfehlungsengine. Und der CEO hat Content-Personalisierung zur <strong>Prio 1</strong> erklärt.
+      Wir müssen nicht bauen — wir müssen <strong>ausrichten &amp; skalieren</strong>.</div>
+    </div>
+  </div>
+  <div class="call"><span class="h">Grobes Ergebnispotenzial (illustrativ, s. Business Case)</span>
+  Ein realistischer Pfad zu <strong>+€2–4 Mio. CM2/Jahr</strong> und einem strukturell niedrigeren Blended-CAC —
+  finanziert primär durch Umschichtung, nicht durch mehr Budget.</div>
+</section>
+
+<!-- ============ DIAGNOSE ============ -->
+<section>
+  <p class="kicker">Teil 1 · Diagnose</p>
+  <h2>Wo Pets Deli heute steht</h2>
+  <p>Zahlen aus <strong>FACT_MARKETING_PERFORMANCE</strong>, <strong>FACT_ORDERS_UNIQUE</strong>, <strong>FACT_SUBSCRIPTIONS</strong>
+  &amp; <strong>FACT_POST_CHECKOUT_QUESTIONNAIRE</strong> (Snowflake, Schema REPORTING). Umsätze in EUR, Deckungsbeitrag = CM2.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">~€40 Mio.</div><div class="l">Netto-Umsatz p.a. (Run-Rate)</div><div class="t muted">CM2 ~€19 Mio. (Marge ~47 %)</div></div>
+    <div class="kpi"><div class="n">~€58</div><div class="l">Blended Media-CAC (Jun '26)</div><div class="t up">▲ +33 % vs Jan '25 (€44)</div></div>
+    <div class="kpi"><div class="n">−28 %</div><div class="l">Neukunden/Quartal (15 Mo)</div><div class="t up">24k → 17k</div></div>
+    <div class="kpi"><div class="n">~41 %</div><div class="l">Repeat-Rate (Kohorte)</div><div class="t up">▼ von ~46 % (2024)</div></div>
+    <div class="kpi"><div class="n">20,7k</div><div class="l">aktive Abos</div><div class="t up">von 279k je erstellt (~79 % gekündigt)</div></div>
+    <div class="kpi"><div class="n">12 %</div><div class="l">Abo-Anteil der Erstorder</div><div class="t up">obwohl Abo = 1,78× LTV</div></div>
+  </div>
+
+  <div class="call blue"><span class="h">Marktkontext (verifiziert, ZZF/IVH 2025)</span>
+  Heimtiermarkt DE ~€7 Mrd., Fertignahrung €4,3 Mrd. (<strong>+0,3 %</strong>), Hundefutter €1,8 Mrd. (<strong>−0,3 %</strong>),
+  Katzenfutter €2,3 Mrd. (<strong>+1,3 %</strong>), Online €1,5 Mrd. (~22 %). Population rückläufig (Hunde 10,5→10,0 Mio.).
+  Einziges strukturell wachsendes Feld: <strong>Premium/Frisch-Abo (+12–18 %)</strong> — genau Pets Delis Kern, aber jetzt umkämpft
+  von kapitalstarken Angreifern (<strong>Butternut Box</strong>, ~£280 Mio. Funding, DE seit 2024; <strong>Tasty Petfood</strong>, Launch Feb 2026).</p>
+  </div>
+
+  <h3>Befund 1 — Der Akquise-Mix ist das größte Leck</h3>
+  <p>Reife Kohorte (Erstkauf vor 12–24 Monaten, 360 Tage Deckungsbeitrag gereift). <strong>CM2:CAC &lt; 1,0</strong> bedeutet:
+  Der Kunde hat innerhalb eines Jahres seine Akquisekosten <em>nicht</em> als Deckungsbeitrag zurückverdient.</p>
+
+  <div class="bars">
+    <div class="bar"><span class="lab">Branded Traffic</span><span class="track"><span class="fill" style="width:100%;background:var(--good)"></span></span><span class="val ok">~51×</span></div>
+    <div class="bar"><span class="lab">Affiliate</span><span class="track"><span class="fill" style="width:100%;background:var(--good)"></span></span><span class="val ok">5,8×</span></div>
+    <div class="bar"><span class="lab">SEO Transactional</span><span class="track"><span class="fill" style="width:100%;background:var(--good)"></span></span><span class="val ok">frei→€89</span></div>
+    <div class="be"><span class="line" style="left:50%"></span><span class="txt" style="left:50%">Break-even (CM2:CAC = 1,0) · Skala unten linear 0–1,3×</span></div>
+    <div class="bar"><span class="lab">Micro-Influencer</span><span class="track"><span class="fill" style="width:89%;background:var(--good)"></span></span><span class="val ok">1,16×</span></div>
+    <div class="bar"><span class="lab">Instagram (Influencer)</span><span class="track"><span class="fill" style="width:66%;background:var(--pd-dog-main)"></span></span><span class="val">0,86×</span></div>
+    <div class="bar"><span class="lab">Google Search (NB)</span><span class="track"><span class="fill" style="width:64%;background:var(--pd-dog-main)"></span></span><span class="val">0,83×</span></div>
+    <div class="bar"><span class="lab">Google Shopping</span><span class="track"><span class="fill" style="width:42%;background:var(--warn)"></span></span><span class="val warn">0,54×</span></div>
+    <div class="bar"><span class="lab">Facebook (Paid)</span><span class="track"><span class="fill" style="width:28%;background:var(--bad)"></span></span><span class="val" style="color:var(--bad)">0,37×</span></div>
+    <div class="bar"><span class="lab">TikTok (Paid)</span><span class="track"><span class="fill" style="width:25%;background:var(--bad)"></span></span><span class="val" style="color:var(--bad)">0,32×</span></div>
+  </div>
+  <p class="src">Break-even-Linie bei 100 % der Track-Breite. Earned-Kanäle (oben) sprengen die Skala (5–51×) und sind als „profitabel" markiert; die Paid-Kanäle sind linear bis 1,3× skaliert.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Kanal</th><th class="num">CAC</th><th class="num">CM2/Kunde (360d)</th><th class="num">CM2:CAC</th><th class="num">Ø Orders</th><th>Lesart</th></tr></thead>
+    <tbody>
+      <tr class="hg"><td>Branded Traffic</td><td class="num">€1,85</td><td class="num">€93,85</td><td class="num">~51×</td><td class="num">4,27</td><td><span class="pill good">Profit-Motor</span></td></tr>
+      <tr class="hg"><td>Affiliate</td><td class="num">€12,06</td><td class="num">€69,44</td><td class="num">5,8×</td><td class="num">3,35</td><td><span class="pill good">Profit-Motor</span></td></tr>
+      <tr class="hg"><td>Micro-Influencer</td><td class="num">€74,42</td><td class="num">€86,40</td><td class="num">1,16×</td><td class="num">4,00</td><td><span class="pill good">bester Paid-Kanal</span></td></tr>
+      <tr><td>Instagram (Influencer)</td><td class="num">€98,94</td><td class="num">€84,96</td><td class="num">0,86×</td><td class="num">3,98</td><td><span class="pill warn">grenzwertig, hält</span></td></tr>
+      <tr><td>Google Search (Non-Brand)</td><td class="num">€88,18</td><td class="num">€73,07</td><td class="num">0,83×</td><td class="num">3,55</td><td><span class="pill warn">grenzwertig</span></td></tr>
+      <tr class="hi"><td>Facebook (Paid)</td><td class="num">€94,53</td><td class="num">€34,72</td><td class="num">0,37×</td><td class="num">2,16</td><td><span class="pill bad">wertvernichtend</span></td></tr>
+      <tr class="hi"><td>TikTok (Paid)</td><td class="num">€93,93</td><td class="num">€30,34</td><td class="num">0,32×</td><td class="num">2,04</td><td><span class="pill bad">wertvernichtend</span></td></tr>
+    </tbody>
+  </table>
+  <div class="call"><span class="h">Kern-Insight</span>
+  Über <strong>50 % aller Neukunden</strong> kommen aus earned/owned Kanälen (Branded, SEO, Affiliate, Referral, Ambassador) — nahe Null-Kosten, hoher LTV.
+  Der Blended-CAC wird nach oben gezogen von <strong>zwei strukturell unprofitablen Paid-Kanälen</strong> (Facebook + TikTok, zusammen ~€1,1 Mio./Jahr),
+  deren Kunden im Schnitt nur ~2× bestellen und die Akquisekosten nie einspielen. <strong>Das ist der schnellste CAC-Hebel überhaupt.</strong></div>
+
+  <h3>Befund 2 — CAC steigt, Neukunden sinken</h3>
+  <div class="trend" id="trend">
+    <!-- 18 Monate Blended-CAC; Höhe skaliert 0–70 € -->
+    <div class="col"><div class="b1" style="height:62%"></div><span class="xl">J25</span></div>
+    <div class="col"><div class="b1" style="height:71%"></div><span class="xl">F</span></div>
+    <div class="col"><div class="b1" style="height:68%"></div><span class="xl">M</span></div>
+    <div class="col"><div class="b1" style="height:75%"></div><span class="xl">A</span></div>
+    <div class="col"><div class="b1" style="height:76%"></div><span class="xl">M</span></div>
+    <div class="col"><div class="b1" style="height:83%"></div><span class="xl">J</span></div>
+    <div class="col"><div class="b1" style="height:79%"></div><span class="xl">J</span></div>
+    <div class="col"><div class="b1" style="height:78%"></div><span class="xl">A</span></div>
+    <div class="col"><div class="b1" style="height:76%"></div><span class="xl">S</span></div>
+    <div class="col"><div class="b1" style="height:85%"></div><span class="xl">O</span></div>
+    <div class="col"><div class="b1" style="height:75%"></div><span class="xl">N</span></div>
+    <div class="col"><div class="b1" style="height:91%"></div><span class="xl">D</span></div>
+    <div class="col"><div class="b1" style="height:97%"></div><span class="xl">J26</span></div>
+    <div class="col"><div class="b1" style="height:84%"></div><span class="xl">F</span></div>
+    <div class="col"><div class="b1" style="height:73%"></div><span class="xl">M</span></div>
+    <div class="col"><div class="b1" style="height:85%"></div><span class="xl">A</span></div>
+    <div class="col"><div class="b1" style="height:89%"></div><span class="xl">M</span></div>
+    <div class="col"><div class="b1" style="height:83%"></div><span class="xl">J</span></div>
+  </div>
+  <p class="src">Blended Media-CAC (Spend ÷ alle Neukunden), Jan 2025 – Jun 2026. Anstieg von €43,6 auf zuletzt €58,2 (Peak €67,8 im Jan '26).
+  Parallel fällt die Neukundenzahl (Marketing-attribuiert) von ~6.700/Monat auf ~4.100–4.500/Monat.</p>
+
+  <h3>Befund 3 — Retention &amp; Abo: das eigentliche LTV-Problem</h3>
+  <div class="two">
+    <div>
+      <div class="call dog"><span class="h">Repeat-Rate sinkt real</span>
+      Erstkäufer-Kohorten mit ≥2 Orders: <strong>~46 % (2024) → ~41 % (2025)</strong>. Weniger Neukunden kommen für die zweite Bestellung zurück —
+      und die 1.→2.-Order ist der wichtigste LTV-Sprung überhaupt.</div>
+      <div class="call cat"><span class="h">Abo-Churn ist brutal</span>
+      Von <strong>279.104</strong> je erstellten Abos sind nur <strong>20.734 aktiv</strong>. Ø-Kündigung nach <strong>113,8 Tagen</strong> / ~3,7 Lieferungen.
+      Nur 12 % der Erstorder sind Abos.</div>
+    </div>
+    <div>
+      <div class="call good"><span class="h">Der Beweis, dass Abo wirkt</span>
+      Kunden, die im <strong>Abo starten</strong>: 5,23 Orders &amp; <strong>€117 CM2/360d</strong>. Nicht-Abo: 3,15 Orders &amp; €66.
+      → <strong>+78 % Deckungsbeitrag</strong> pro Kunde, allein durch das Abo.</div>
+      <h4>Top-Kündigungsgründe (fixbar)</h4>
+      <table class="tbl">
+        <tr><td>„too_much" (zu viel Futter)</td><td class="num">20.896</td><td><span class="pill warn">Intervall-Fit</span></td></tr>
+        <tr><td>„adjust" (wollte ändern)</td><td class="num">18.719</td><td><span class="pill warn">Flexibilität</span></td></tr>
+        <tr><td>„acceptancy" (Tier mag nicht)</td><td class="num">13.449</td><td><span class="pill warn">Onboarding</span></td></tr>
+        <tr><td>„by_mistake" (Abo unklar)</td><td class="num">11.081</td><td><span class="pill warn">Checkout-UX</span></td></tr>
+        <tr><td>„(zu) teuer"</td><td class="num">11.629</td><td><span class="pill">Wert-Komm.</span></td></tr>
+      </table>
+      <p class="src">Die Reorder-Vorhersage (PREDICTED_REORDER_CYCLE) existiert bereits im DWH — „too much" heißt: sie wird nicht auf die Abo-Intervalle angewandt.</p>
+    </div>
+  </div>
+
+  <h3>Befund 4 — Segmente &amp; Warenkorb: ungehobenes Geld</h3>
+  <table class="tbl">
+    <thead><tr><th>Signal</th><th class="num">Wert</th><th>Chance</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Katze</strong>: Neukunden vs LTV</td><td class="num">53k NK · €59 CM2 · 8 % Abo</td><td>vs Hund 36k · €92 · 19 % → Katze wird stark akquiriert, aber ~35 % schlechter monetarisiert; Markt wächst gegen Hund-Trend</td></tr>
+      <tr><td><strong>Supplement-Attach</strong></td><td class="num">3,2 %</td><td>Markt +5–7 % p.a., hohe Marge; CUSTOMER_SEGMENTATION hat bereits Likelihood-Scores</td></tr>
+      <tr><td><strong>Repeat- vs First-AOV</strong></td><td class="num">€89–99 vs €52–61</td><td>Repeat-Order = 2,4× AOV &amp; 2,4× CM2 der Erstorder → jeder gehaltene Kunde ist Gold</td></tr>
+      <tr><td><strong>Akquise-Produkt → LTV</strong></td><td class="num">Sensitiv €126 · Classic €109</td><td>vs Saucen Menü €56 / Suppe €24 → Einstiegsprodukt bestimmt LTV; Akquise auf „klebende" Linien lenken</td></tr>
+      <tr><td><strong>Word-of-Mouth</strong> (Brand-Awareness #3)</td><td class="num">~9,5k „Freunde"</td><td>aber getrackte Referral nur ~1–1,7k Kunden → Empfehlungen passieren gratis, werden nicht systematisch gehoben</td></tr>
+      <tr><td><strong>AI-Empfehlung</strong> (ChatGPT/Perplexity)</td><td class="num">587 Nennungen</td><td>klein, aber real &amp; wachsend → GEO-Chance, direkt an unseren Knowledge-Graph koppelbar</td></tr>
+    </tbody>
+  </table>
+  <p class="call blue"><span class="h">Disziplin-Befund (kontraintuitiv)</span>
+  Pets Deli rabattiert bereits <strong>schlank</strong> (~2–3 % Rabattquote), und Rabattcode-Erstkunden retten sogar <em>besser</em> (€80 vs €66 CM2/360d).
+  <strong>„Weniger rabattieren" ist also NICHT der Hebel</strong> — die Marge steckt in Mix, Retention und AOV, nicht im Rotstift.</p>
+</section>
+
+<!-- ============ STOSSRICHTUNGEN / VORSCHLÄGE ============ -->
+<section>
+  <p class="kicker">Teil 2 · Die Vorschläge</p>
+  <h2>14 Maßnahmen in 3 Stoßrichtungen</h2>
+  <p>Jede Maßnahme: <em>Was · Warum (Daten) · Wirkung · Assets/Umsetzung · Aufwand</em>. Ranking-Nummer = grobe Priorität.</p>
+
+  <!-- THRUST 1 -->
+  <div class="thrust t-realloc"><span class="htag">① Reallocate — Akquise-Mix &amp; Blended-CAC</span></div>
+
+  <div class="prop"><span class="rank">1</span>
+    <h4>Facebook- &amp; TikTok-Paid drosseln und umschichten</h4>
+    <p class="why"><strong>Warum:</strong> CM2:CAC 0,37× bzw. 0,32× nach 360 Tagen — diese Kunden ordern nur ~2× und spielen ihre Akquisekosten nie ein.
+    Zusammen ~€1,1 Mio./Jahr. <strong>Wirkung:</strong> Direkte Senkung des Blended-CAC; freigesetztes Budget wandert in Kanäle mit CM2:CAC ≥1,0.
+    <strong>Umsetzung:</strong> stufenweise (−30 % → −60 %), begleitet von einem Geo-Lift/Incrementality-Test, um echten inkrementellen Effekt zu messen (nicht Last-Click). <strong>Wichtig — „reparieren statt abschalten":</strong> die AI-Creative-Maschine kann genau diese Kanäle wieder profitabel skalierbar machen → siehe Teil 7.</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: gering</span><span class="tag">Quick Win</span><span class="tag asset">Owner: Eylül / Performance</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">2</span>
+    <h4>Micro-Influencer-Kanal skalieren</h4>
+    <p class="why"><strong>Warum:</strong> Bester Paid-Kanal — CAC €74, CM2:CAC 1,16×, 4,0 Orders/Kunde. <strong>Wirkung:</strong> profitables Neukunden-Volumen, ersetzt einen Teil des FB/TikTok-Volumens.
+    <strong>Assets:</strong> Die Micro-Influencer-Sourcing-Pipeline läuft bereits (~€0,05–0,17/Woche, DACH, Hund/Katze, ER≥10 %). Zusätzlich: Content-Whitelisting → günstiges Paid-Creative gegen Creative-Fatigue.
+    Kapazitätsgrenze beachten (Sourcing-Durchsatz) — parallel zu Maßnahme 3/4 skalieren.</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: social-scraper (live)</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">3</span>
+    <h4>Referral-Programm systematisieren (Kunden-werben-Kunden)</h4>
+    <p class="why"><strong>Warum:</strong> „Freunde" ist unsere Awareness-Quelle #3 (~9,5k Nennungen), aber getrackte Referral bringt nur ~1–1,7k Kunden — riesige gratis Empfehlungs-Energie bleibt ungenutzt.
+    Benchmark: Referral-CAC 40–70 % günstiger als Paid, referred Kunden +16 % LTV. <strong>Umsetzung:</strong> „Give/Get" mit Frisch-Trial als Anreiz, prominent im Post-Purchase- &amp; Abo-Flow; Ziel 5–10 % Umsatzanteil in 12–18 Monaten.</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">CRM/Shop</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">4</span>
+    <h4>Earned/Owned-Motor ausbauen: Content-Personalisierung + SEO + GEO</h4>
+    <p class="why"><strong>Warum:</strong> Branded/SEO/Affiliate liefern den Profit (CM2:CAC 5–51×). Der CEO hat Content-Personalisierung zur <strong>Prio 1</strong> erklärt
+    („Top-10-DUX, mit Studien matchen, an der Grenze kommunizieren"). <strong>Assets:</strong> Knowly-KG (9623/9625) + DUX-Ranking + 49k Volltext-Reviews (9626) → evidenzbasierter, personalisierter PDP-/Ad-Content, SEO-Longtail aus echter Kundensprache,
+    und Zitierbarkeit in ChatGPT/Perplexity (GEO — wir sind schon mit 587 „ai_recommendation"-Nennungen im Rennen).
+    <strong>Killer-Metrik (CEO-Wunsch):</strong> Content-ROI über A2C-Rate (FACT_EVENT_ITEMS) vorher/nachher messen.</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: Knowly + cms-bridge (live)</span><span class="tag">CEO Prio 1</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">5</span>
+    <h4>MMP-Lead-Tools scharfschalten (Top-of-Funnel)</h4>
+    <p class="why"><strong>Warum:</strong> Symptom Checker, Ingredient Scanner, Breed Radar (Painted-Door, fertig instrumentiert) + Weight-Manager („Ist mein Hund zu dick?", ~2,6 ct/Scan) sind potenziell günstige Lead-Magnete.
+    <strong>Umsetzung:</strong> mit Eylül (Head of Customer Acquisition &amp; Growth) Public-Deploy + Meta-Traffic → CAC pro Lead je Hypothese messen; Gewinner ans Knowly-Backend hängen. Zero-Party-Daten füttern CRM &amp; Personalisierung.</p>
+    <div class="meta"><span class="tag imp">Impact: mittel</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: mmp-landings + weight-manager</span></div>
+  </div>
+
+  <!-- THRUST 2 -->
+  <div class="thrust t-retain"><span class="htag">② Retain — LTV &amp; LTV:CAC ohne Mehr-Spend</span></div>
+
+  <div class="prop"><span class="rank">6</span>
+    <h4>Abo-Attachment am Checkout erhöhen</h4>
+    <p class="why"><strong>Warum:</strong> Abo-Erstkunden = <strong>€117 vs €66 CM2/360d (1,78×)</strong>, aber nur 12 % starten im Abo. <strong>Wirkung:</strong> der größte LTV-Hebel im ganzen Deck.
+    <strong>Umsetzung:</strong> Abo als klar bevorteilte Default-Option im Checkout, verständlicher Abo-Vorteil (nicht tiefer, sondern klarer), Need-Journey-Empfehlung „dein Plan" statt „Einzelkauf".
+    Ziel: Erst-Abo-Anteil 12 % → 20 %+.</p>
+    <div class="meta"><span class="tag imp">Impact: sehr hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Shop/Checkout + DUX</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">7</span>
+    <h4>„First 90 Days"-Onboarding &amp; Futterumstellung als Prio-1-Retention-Programm</h4>
+    <p class="why"><strong>Warum:</strong> Repeat-Rate sinkt; „acceptancy" (Tier mag nicht) ist Kündigungsgrund #3. Die 1.→2.-Order ist der LTV-Kipppunkt. <strong>Umsetzung:</strong> personalisierter Umstellungsplan (Hund 7–10 T, Katze bis 40 T),
+    Tag-3/7/14-Check-ins, Palatability-Tipps bei Verweigerung — das Wissen steckt bereits im Knowly-KG. Verwandelt den „Moment of Truth" vom Absprung- zum Vertrauensmoment.</p>
+    <div class="meta"><span class="tag imp">Impact: sehr hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: Knowly-KG + CRM</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">8</span>
+    <h4>Intervall-Fit automatisieren + Flexibilität vor Kündigung</h4>
+    <p class="why"><strong>Warum:</strong> „too_much" ist Kündigungsgrund #2 (20.896). Das DWH hat bereits PREDICTED_REORDER_CYCLE &amp; das Gewichts-Tool. <strong>Umsetzung:</strong> Intervall aus Gewicht × Fütterungsmenge × Packungsgröße ableiten und bei Alters-/Gewichtswechsel nachjustieren;
+    Skip/Pause/Swap niederschwelliger als Kündigen anbieten (senkt Cancellations 20–40 %, ~75 % der Pausierer kehren zurück).</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: Reorder-Modell + weight-tool</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">9</span>
+    <h4>Failed-Payment-Recovery / Dunning (Quick Win, marge-frei)</h4>
+    <p class="why"><strong>Warum:</strong> 30–40 % des Churns ist unfreiwillig (abgelaufene Karte); 55–65 % davon rückholbar → +5–10 Punkte Retention, ohne Marge-Kosten.
+    <strong>Umsetzung:</strong> Card-Updater + intelligente Retry-Logik + Zahlungsmethode-Update-Flow in Woche 1.</p>
+    <div class="meta"><span class="tag imp">Impact: mittel</span><span class="tag eff">Aufwand: gering</span><span class="tag">Quick Win</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">10</span>
+    <h4>Winback-Sequenz, nach Kündigungsgrund segmentiert</h4>
+    <p class="why"><strong>Warum:</strong> 16–26 % rückholbar, zurückgewonnene Kunden ~2× wertvoller. <strong>Umsetzung:</strong> 30/60/90-Tage-Sequenz; Botschaft je Grund differenziert
+    („zu teuer" → Loyalty/Mengen; „Tier mag nicht" → Gratis-Alternativsorte; „zu viel" → Intervall strecken). Kündigungsgründe über das 49k-Review-Sidecar clustern &amp; personalisieren.</p>
+    <div class="meta"><span class="tag imp">Impact: mittel</span><span class="tag eff">Aufwand: gering</span><span class="tag asset">Asset: Review-Sidecar + CRM</span></div>
+  </div>
+
+  <!-- THRUST 3 -->
+  <div class="thrust t-raise"><span class="htag">③ Raise — Umsatz pro Kunde &amp; neue Segmente</span></div>
+
+  <div class="prop"><span class="rank">11</span>
+    <h4>Supplement- &amp; Snack-Cross-Sell zum Wachstumsmotor machen</h4>
+    <p class="why"><strong>Warum:</strong> Supplement-Attach nur 3,2 %, Markt +5–7 % p.a., hohe Marge. CUSTOMER_SEGMENTATION liefert bereits SNACK-/SUPPLEMENT_LIKELIHOOD_SCORES.
+    <strong>Umsetzung:</strong> kontextuelle „Add-to-Box"-Empfehlung im Abo (Gelenk-/Darm-Supplement zum Senior-/Sensitiv-Futter), gestützt auf Profil- &amp; Fragebogendaten. BARK-Blaupause (+84 % Cross-Sell-Umsatz).</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: Segmentation-Scores + DUX</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">12</span>
+    <h4>Katze als Wachstumsvektor priorisieren</h4>
+    <p class="why"><strong>Warum:</strong> 53k Neukunden (mehr als Hund), aber €59 CM2 vs €92 &amp; nur 8 % Abo-Quote — und der Katzenmarkt wächst (+1,3 %), während Hund schrumpft (−0,3 %). Frisch-Abo-Wettbewerber sind hundefixiert.
+    <strong>Umsetzung:</strong> Katzen-Onboarding &amp; Abo-Attachment gezielt verbessern (Picky-Cat-Playbook existiert bereits), Multi-Cat-Bundles, Content/Quiz auf Katzenhalter zuschneiden. Adressiert zugleich die bekannte KG-Schwäche „Katze dünn".</p>
+    <div class="meta"><span class="tag imp">Impact: hoch</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">Asset: Picky-Cat-Playbook</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">13</span>
+    <h4>AOV-Mechanik: Gratisversand-Schwelle + Bundle-Builder</h4>
+    <p class="why"><strong>Warum:</strong> ~90 % des Umsatzes aus dem Eigen-Shop → AOV-Hebel wirken voll auf die Marge. Benchmark: Gratisversand-Schwelle 15–25 % über aktuellem Warenkorb → +~30 % AOV branchenweit (A/B: +9–10 %).
+    <strong>Umsetzung:</strong> dynamisches Fortschrittsbanner „Noch X € bis Gratisversand" + Bundle-Builder nach Tierprofil (Welpe/Senior, Sensitiv, Mehrkatzenhaushalt).</p>
+    <div class="meta"><span class="tag imp">Impact: mittel-hoch</span><span class="tag eff">Aufwand: gering-mittel</span><span class="tag">Quick Win</span></div>
+  </div>
+
+  <div class="prop"><span class="rank">14</span>
+    <h4>Akquise auf „klebende" Erstprodukte lenken</h4>
+    <p class="why"><strong>Warum:</strong> Einstieg über Sensitiv (€126 CM2, 5,2 Orders), Classic (€109), Solutions (€112) → ~2× LTV vs Einstieg über Saucen Menü (€56), Suppe (€24) oder Snacks.
+    <strong>Umsetzung:</strong> Ads &amp; DUX-Top-Listen auf retention-starke Erstprodukte optimieren (nicht nur auf billige Erst-Conversion); Sauce/Snack-Einsteiger schnell in ein Futter-Abo überführen.</p>
+    <div class="meta"><span class="tag imp">Impact: mittel</span><span class="tag eff">Aufwand: gering</span><span class="tag asset">DUX/Performance</span></div>
+  </div>
+</section>
+
+<!-- ============ PRIORITY MATRIX ============ -->
+<section>
+  <p class="kicker">Teil 3 · Priorisierung</p>
+  <h2>Wirkung × Aufwand</h2>
+  <div class="matrix">
+    <span class="axis ax-x">Aufwand →</span>
+    <span class="axis ax-y">Wirkung →</span>
+    <span class="mid"></span><span class="midh"></span>
+    <span class="q" style="left:12px;top:10px">DO NOW (hoch/gering)</span>
+    <span class="q" style="right:12px;top:10px">STRATEGIC BETS</span>
+    <span class="q" style="left:12px;bottom:24px">FILL-INS</span>
+    <span class="q" style="right:12px;bottom:24px">SORGFÄLTIG PRÜFEN</span>
+    <!-- x: effort (left=low), y: impact (top=high). translate uses left%/top% -->
+    <span class="dot r" style="left:16%;top:14%">1</span>
+    <span class="dot t" style="left:44%;top:8%">6</span>
+    <span class="dot t" style="left:46%;top:16%">7</span>
+    <span class="dot r" style="left:40%;top:22%">2</span>
+    <span class="dot r" style="left:42%;top:26%">3</span>
+    <span class="dot r" style="left:47%;top:30%">4</span>
+    <span class="dot g" style="left:41%;top:34%">11</span>
+    <span class="dot g" style="left:43%;top:40%">12</span>
+    <span class="dot t" style="left:45%;top:44%">8</span>
+    <span class="dot r" style="left:50%;top:50%">5</span>
+    <span class="dot r" style="left:18%;top:56%">9</span>
+    <span class="dot g" style="left:24%;top:50%">13</span>
+    <span class="dot g" style="left:20%;top:70%">10</span>
+    <span class="dot r" style="left:22%;top:66%">14</span>
+  </div>
+  <p class="src">Blau = Reallocate · Teal = Retain · Lila = Raise. Position ist eine Experten-Schätzung, keine gemessene Größe — als Diskussionsgrundlage fürs Review gedacht.</p>
+
+  <div class="call good"><span class="h">Top 5 „Do now" (nächste 30–60 Tage)</span>
+  <strong>1.</strong> FB/TikTok drosseln + Geo-Lift-Test · <strong>9.</strong> Dunning/Payment-Recovery · <strong>6.</strong> Abo-Attachment am Checkout ·
+  <strong>7.</strong> First-90-Days-Onboarding · <strong>13.</strong> Gratisversand-Schwelle. Alle: hohe Wirkung, kein neues Paid-Budget nötig.</div>
+</section>
+
+<!-- ============ BUSINESS CASE ============ -->
+<section>
+  <p class="kicker">Teil 4 · Business Case</p>
+  <h2>Was das grob wert ist</h2>
+  <p class="muted">Illustrative Größenordnungen auf Basis der DWH-Zahlen — bewusst konservativ, als Annahmen markiert, <strong>keine</strong> Punktprognose. Zweck: Priorisierung, nicht Forecast.</p>
+  <table class="tbl">
+    <thead><tr><th>Hebel</th><th>Annahme</th><th class="num">CM2-Effekt p.a. (grob)</th></tr></thead>
+    <tbody>
+      <tr><td>FB/TikTok → Micro/Referral umschichten</td><td>~€0,5 Mio. Spend von CM2:CAC 0,35 → ~1,16+</td><td class="num">+€0,4–0,5 Mio.</td></tr>
+      <tr><td>Abo-Attachment 12 % → 20 %</td><td>+~5.600 Abo-Erstkunden × €51 (€117−€66)</td><td class="num">+€0,25–0,3 Mio.</td></tr>
+      <tr><td>Repeat-Rate 41 % → 46 % (Onboarding)</td><td>+~3.500 Kunden mit 2.+ Orders, ~70k NK-Basis</td><td class="num">+€0,5–1,0 Mio.</td></tr>
+      <tr><td>Supplement-Attach 3,2 % → 8 %</td><td>~+25k Orders mit Supplement, hohe Marge</td><td class="num">+€0,4–0,6 Mio.</td></tr>
+      <tr><td>AOV +3–5 % (Schwelle/Bundle)</td><td>auf ~€40 Mio. Umsatz, Eigen-Shop-Marge</td><td class="num">+€0,5–1,0 Mio.</td></tr>
+      <tr><td>Dunning/Winback</td><td>+5–10 Pkt. Abo-Retention, 16–26 % Winback</td><td class="num">+€0,2–0,4 Mio.</td></tr>
+    </tbody>
+    <tfoot><tr class="hg"><td><strong>Summe (mit Overlap-Abschlag)</strong></td><td>vorsichtig aggregiert</td><td class="num"><strong>≈ +€2–4 Mio. CM2/Jahr</strong></td></tr></tfoot>
+  </table>
+  <p class="src">Plus struktureller Effekt: sinkender Blended-CAC (durch Mix-Verschiebung) und höhere Kohorten-LTV:CAC — schwer als Einzelbetrag zu beziffern, aber die eigentliche Grundlage nachhaltigen Wachstums.</p>
+</section>
+
+<!-- ============ WAS NICHT TUN ============ -->
+<section>
+  <p class="kicker">Teil 5 · Disziplin</p>
+  <h2>Was wir NICHT tun sollten</h2>
+  <ul>
+    <li><strong>Rabatte weiter kürzen.</strong> Bereits schlank (~2–3 %), und Code-Erstkunden retten <em>besser</em> (€80 vs €66). Der Rotstift ist der falsche Hebel.</li>
+    <li><strong>Butternut Box im Paid-Auktionswettbewerb überbieten.</strong> ~£280 Mio. Kriegskasse — wir gewinnen nicht über Gebotshöhe, sondern über Evidenz/Personalisierung &amp; günstige earned-Kanäle.</li>
+    <li><strong>GEO als kurzfristigen CAC-Retter überschätzen.</strong> AI-Traffic ist noch &lt;1 % — ein „no-regret"-Daten-/Content-Play mit hohem strategischem, niedrigem kurzfristigem Volumen-Hebel.</li>
+    <li><strong>Amazon/Retail als Volumen-Verlagerung.</strong> Kappt First-Party-Daten &amp; Marge (Pet-CPCs +37 % YoY). Nur als gedeckelter Akquise-Trichter (Snacks/Supplements), Käufer aktiv ins DTC-Abo migrieren.</li>
+    <li><strong>Neukunden-Volumenziele aus Gesamtmarkt-Wachstum ableiten.</strong> Der Markt ist flach, die Population schrumpft. Ziele als <em>Share-Gain im Premium-Frisch-Abo</em> modellieren, nicht als Marktwachstum.</li>
+  </ul>
+</section>
+
+<!-- ============ NEXT STEPS ============ -->
+<section>
+  <p class="kicker">Teil 6 · Umsetzung</p>
+  <h2>Nächste Schritte &amp; KPIs</h2>
+  <ol class="steps">
+    <li><strong>Berlin-Review 03.07.:</strong> diese 3 Stoßrichtungen als einen priorisierten Wachstumsplan mit dem offenen Action-Item „hohe Neukunden-Kosten" (Monday-Kickoff 29.06.) zusammenführen.</li>
+    <li><strong>Geo-Lift/Incrementality-Test</strong> auf FB/TikTok (und Branded Search) starten — die belastbarste Grundlage für die Budget-Umschichtung.</li>
+    <li><strong>Steuerungs-KPIs auf Contribution umstellen</strong> (weg von Last-Click-ROAS): Blended- &amp; TNC-CAC (person-level), Kanal-CM2:CAC (360d), First-to-Second-Order-Rate, Abo-Attachment, Sub-Churn M1/M3/M6, CM2/Neukunde.</li>
+    <li><strong>Quick Wins sofort:</strong> Dunning, Gratisversand-Schwelle, Abo-Default am Checkout — kein neues Budget, Wirkung in Wochen.</li>
+    <li><strong>Owner klären:</strong> Akquise/Reallocation → Eylül (Head of Customer Acquisition &amp; Growth); Retention/CRM → CRM-Lead; Content-Personalisierung → Knowly/Agent-K-Team; Messung → Chris/Metabase.</li>
+    <li><strong>Content-ROI-Loop schließen</strong> (CEO-Wunsch): Knowly-Content über A2C-Rate (FACT_EVENT_ITEMS) vorher/nachher tracken — macht die Personalisierungs-Investition beweisbar.</li>
+  </ol>
+</section>
+
+<!-- ============ TEIL 7 · VERTIEFUNG ============ -->
+<section>
+  <p class="kicker">Teil 7 · Vertiefung &amp; Ausblick</p>
+  <h2>Creative-Maschine, TikTok, B2B &amp; zwei radikale Wetten</h2>
+  <p class="lede">Nachtrag auf Basis des internen Kontexts: die AI-Creative-Maschine für Meta und der TikTok-AI-Start verändern die Bewertung der schwachen Paid-Kanäle grundlegend — und B2B sowie zwei radikale Wetten gehören auf den Tisch.</p>
+
+  <h3>A) Die AI-Creative-Maschine kippt die FB/TikTok-Ökonomie — von „drosseln" zu „reparieren &amp; skalieren"</h3>
+  <p>Der CAC eines Paid-Kanals ist im Kern <strong>CPM ÷ (CTR × Conversion-Rate)</strong>. Zwei der drei Größen — CTR und CVR — hängen fast vollständig am <strong>Creative</strong>. Und der mit Abstand größte ROAS-Killer 2026 ist <strong>Creative-Fatigue</strong>: dieselben wenigen Motive brennen aus, die CTR fällt, der effektive CAC steigt. Genau das erklärt, warum Facebook (CM2:CAC 0,37×) und TikTok (0,32×) heute unter Wasser sind — <em>nicht</em>, weil die Kanäle grundsätzlich schlecht wären, sondern weil die Creative-Ökonomie nicht stimmt.</p>
+  <div class="call good"><span class="h">Deshalb ist die Maschine, die ihr baut, der eigentliche CAC-Hebel</span>
+  Ein System, das (1) gewinnende Wettbewerber-Ads automatisch findet, (2) sie in <strong>on-brand PD-Assets</strong> übersetzt (mit dem PD-CI + Fact-Gate/Knowly, damit nichts Compliance-Widriges rausgeht) und (3) automatisiert hochlädt &amp; iteriert, senkt die <strong>Grenzkosten pro Creative gegen null</strong> und tötet Creative-Fatigue durch Volumen &amp; Frische. Das ist der einzige Hebel, der FB/TikTok-CAC <em>strukturell</em> — nicht nur durch Budgetkürzung — verbessern kann.</div>
+  <p><strong>Konsequenz für Maßnahme #1:</strong> nicht blind abschalten. Stattdessen die Sequenz umdrehen:</p>
+  <ul>
+    <li><strong>Jetzt:</strong> FB/TikTok-Budget auf das <em>profitable</em> Niveau zurückfahren (Verlust begrenzen) und beide Kanäle als <strong>Testbed der Creative-Maschine</strong> nutzen.</li>
+    <li><strong>Gate:</strong> Skalierung strikt an einen <strong>Incrementality-/Geo-Lift-Test</strong> koppeln — die Maschine muss <em>inkrementellen</em> CM2 beweisen, nicht Last-Click-ROAS.</li>
+    <li><strong>Dann:</strong> sobald die Maschine CTR/CVR hebt (Ziel CM2:CAC 0,35 → ≥0,8–1,0), wird das Budget <em>wieder hochgefahren</em> — jetzt profitabel. Aus dem größten Leck wird ein skalierbarer Kanal.</li>
+    <li><strong>Feed:</strong> die Micro-Influencer-UGC (Maßnahme #2) als Rohmaterial/Spark-Ads in die Maschine geben — echte Creator-Assets schlagen synthetische im Pet-Bereich.</li>
+  </ul>
+  <p class="call blue"><span class="h">Größenordnung</span>
+  FB+TikTok ≈ €1,1 Mio. Spend/Jahr bei heute ~0,35× CM2:CAC. Hebt die Maschine das nur auf <strong>0,8×</strong>, ist das auf dem heutigen Spend bereits <strong>~+€0,5 Mio. CM2/Jahr</strong> — und der eigentliche Gewinn ist, dass wieder <em>profitabel skaliert</em> werden kann, statt den Kanal zu verlieren. Der wichtigste Erfolgs-KPI dafür ist nicht ROAS, sondern <strong>inkrementeller CM2 pro € Spend</strong> im Geo-Test.</p>
+
+  <h3>B) TikTok als AI-first-Kanal aufbauen (nicht als zweites Facebook)</h3>
+  <p>TikTok ist heute unser teuerster Kanal (CAC ~€143 in den letzten 12 Monaten, 0,32× reif) — aber vor allem, weil er <strong>klein &amp; jung</strong> ist: zu wenig Creative-Volumen, um den Algorithmus zu füttern. Genau hier ist ein AI-first-Start ein Vorteil statt einer Altlast:</p>
+  <ul>
+    <li><strong>Creative-Velocity als Grundprinzip:</strong> TikTok belohnt native, häufige, vielfältige Creatives — das Spielfeld der AI-Maschine. Nicht Hochglanz-Ads, sondern Volumen an authentischen Hooks.</li>
+    <li><strong>Spark Ads + Creator-Whitelisting</strong> aus der bestehenden Micro-Influencer-Pipeline (DACH, Hund/Katze, ER≥10 %) — günstigstes performantes Creative.</li>
+    <li><strong>TikTok Shop / Social Commerce</strong> als zusätzlichen Kaufpfad prüfen; Katzen- &amp; Snack-Content (wachsende Segmente) priorisieren.</li>
+    <li><strong>Unit-Economics-Disziplin von Tag 1:</strong> mit Holdout/Geo-Test starten, damit TikTok nicht die FB-Falle wiederholt (skalieren ohne inkrementellen Beweis).</li>
+  </ul>
+
+  <h3>C) B2B — der leise €7,4-Mio.-Wachstumsvektor mit ~Null Paid-CAC</h3>
+  <p>B2B (separates Reporting, <strong>FACT_B2B_SALES_REPORT</strong>) ist bereits ein substanzielles, <strong>schnell wachsendes</strong> Geschäft — und wird in der CAC-Diskussion übersehen, weil es fast <strong>keinen Paid-Spend</strong> braucht (Sales-Rep + Retail/Wholesale statt Auktion).</p>
+  <div class="trend" id="b2btrend" style="height:130px">
+    <div class="col"><div class="b1" style="height:24%"></div><span class="xl">Q2·24</span></div>
+    <div class="col"><div class="b1" style="height:57%"></div><span class="xl">Q3</span></div>
+    <div class="col"><div class="b1" style="height:44%"></div><span class="xl">Q4</span></div>
+    <div class="col"><div class="b1" style="height:49%"></div><span class="xl">Q1·25</span></div>
+    <div class="col"><div class="b1" style="height:69%"></div><span class="xl">Q2</span></div>
+    <div class="col"><div class="b1" style="height:67%"></div><span class="xl">Q3</span></div>
+    <div class="col"><div class="b1" style="height:97%"></div><span class="xl">Q4</span></div>
+    <div class="col"><div class="b1" style="height:83%"></div><span class="xl">Q1·26</span></div>
+    <div class="col"><div class="b1" style="height:91%"></div><span class="xl">Q2·26</span></div>
+  </div>
+  <p class="src">B2B-Nettoumsatz je Quartal: €0,5M (Q2 '24) → €2,0M (Q4 '25) → €1,9M (Q2 '26). ~€7,4 Mio. in den letzten 12 Monaten, ~500 Kunden, AOV <strong>~€1.850</strong>. Enthält u.a. Fressnapf (~€0,4M) + Wholesale/Distributoren (Großteil un-getaggt).</p>
+  <div class="two">
+    <div>
+      <h4>Warum das strategisch stark ist</h4>
+      <ul>
+        <li><strong>Struktureller CAC-Vorteil:</strong> 66 % der Fertignahrung läuft in DE über den (LE)Handel; Retail-Präsenz ist ein <em>physischer, günstiger Akquise-Touchpoint</em> (Kühltruhe → Probieren → DTC-Abo). Awareness-Daten bestätigen das: ~5k Neukunden nennen „Fressnapf/Retail" als Quelle.</li>
+        <li><strong>Wächst gegen den flachen Markt</strong> (~2–3× in 2 Jahren) — echter Zusatzumsatz, nicht Umverteilung.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Aber mit Leitplanken</h4>
+      <ul>
+        <li><strong>Als Akquise/Brand-Halo steuern, nicht als margen­verwässerndes Volumen</strong> — analog zum bewussten Retail-/Amazon-Deckel.</li>
+        <li><strong>First-Party-Daten sichern:</strong> Retail-/Marktplatz-Käufer aktiv ins DTC-Abo migrieren (Beileger, QR, exklusive DTC-Vorteile), sonst geht der Personalisierungs-USP verloren.</li>
+        <li><strong>Key-Account- &amp; Züchter-/Tierarzt-Motion</strong> aufbauen (Sales-Rep-Feld existiert bereits im DWH) → siehe radikale Wette R2.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>D) Zwei radikale Wetten</h3>
+  <div class="prop" style="border-color:var(--pd-pink)"><span class="rank" style="background:var(--pd-pink)">R1</span>
+    <h4>Die „Pets Deli Antwortmaschine" — Zero-CAC-Akquise über AI-Search &amp; Evidenz-Autorität</h4>
+    <p class="why"><strong>Idee:</strong> Unseren größten verteidigbaren Vorsprung — den Knowledge-Graph, 49.142 Volltext-Reviews und die Studien-Basis — in die <strong>definitive, zitierbare Antwort-Ebene</strong> für Tierernährung verwandeln: eine offene, evidenzbasierte Content-/Tool-Schicht, die in ChatGPT, Perplexity, Google-AI-Overviews und im organischen Longtail dominiert.
+    <strong>Warum radikal &amp; warum jetzt:</strong> Bereits heute kommen <strong>587 Neukunden über „ai_recommendation"</strong> — der Kanal existiert schon, ungesteuert. AI-Search wächst dreistellig. Wer die <em>zitierte Quelle</em> wird, akquiriert zu Grenzkosten nahe null — und das ist ein Vorsprung, den Butternut Box mit €280 Mio. Kapital <strong>nicht überbieten</strong> kann, weil er nicht käuflich, sondern nur baubar ist (und wir haben ihn schon gebaut).
+    <strong>Wirkung:</strong> ein kompoundierender Top-of-Funnel, der den Blended-CAC über Jahre strukturell drückt und zugleich die CEO-Prio-1 (evidenzbasierter Content) auf die Spitze treibt.</p>
+    <div class="meta"><span class="tag imp">Impact: strukturell hoch</span><span class="tag eff">Aufwand: mittel-hoch</span><span class="tag asset">Asset: Knowly-KG + Review-Sidecar (live)</span><span class="tag">Moat</span></div>
+  </div>
+  <div class="prop" style="border-color:var(--pd-cat-dark)"><span class="rank" style="background:var(--pd-cat-dark)">R2</span>
+    <h4>„Tag 0" — den Moment besetzen, in dem ein Tier ins Haus kommt (Züchter/Tierarzt/Tierheim × B2B)</h4>
+    <p class="why"><strong>Idee:</strong> In einem Markt mit <strong>schrumpfender Haustierpopulation</strong> ist jeder neue Welpe/jede neue Katze extrem wertvoll. Ein systematisches Programm mit Züchtern, Tierärzten &amp; Tierheimen (Starter-Boxen, Übergabe-Sets, Umstellungsberatung) besetzt den Kunden im <strong>höchst-LTV-Moment überhaupt</strong> — der Neuanschaffung.
+    <strong>Warum das in unseren Daten steckt:</strong> die stärksten Erstprodukte sind <strong>Junior (€88 CM2), Sensitiv (€126), Classic (€109)</strong> — genau die „Tag-0"-Produkte; und das „Food-Imprinting" macht den frühen Kunden besonders klebrig. Es verbindet den wachsenden <strong>B2B-Kanal</strong> (Sales-Rep-Motion existiert), die <strong>höchste-LTV-Erstprodukt</strong>-Erkenntnis und die <strong>Retention</strong>-Story in <em>einem</em> Flywheel.
+    <strong>Wirkung:</strong> günstigste, verteidigbarste Neukundenquelle im schrumpfenden Pool — mit direktem Pfad in ein Junior→Adult-Abo.</p>
+    <div class="meta"><span class="tag imp">Impact: hoch (langfristig)</span><span class="tag eff">Aufwand: mittel</span><span class="tag asset">B2B + Vet/Breeder</span><span class="tag">Flywheel</span></div>
+  </div>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section>
+  <p class="kicker">Anhang</p>
+  <h2>Methodik &amp; Quellen</h2>
+  <h4>Interne Daten (Snowflake DWH via Metabase)</h4>
+  <p class="src">FACT_MARKETING_PERFORMANCE (Spend/Neukunden/Revenue-Windows/CM2 pro Kanal) · FACT_ORDERS_UNIQUE (AOV, Repeat, Cross-Sell, Attribution FO_*, CM2 360d) ·
+  FACT_SUBSCRIPTIONS (Aktiv/Churn/Kündigungsgründe) · FACT_POST_CHECKOUT_QUESTIONNAIRE (Brand-Awareness) · CUSTOMER_SEGMENTATION · FACT_PRODUCT_RETENTION.
+  Reife-Kohorte = Erstkauf vor 12–24 Monaten (360d Deckungsbeitrag gereift). CAC = COSTS ÷ NEW_CUSTOMERS je Kanal (Media-CAC, exkl. Overhead). CM2:CAC = 360-Tage-Deckungsbeitrag ÷ CAC — unterschätzt den echten Lifetime-Wert (Kunden ordern über 360 Tage hinaus), FB/TikTok bleiben aber klar am schlechtesten.</p>
+  <h4>Externe Benchmarks (verifiziert)</h4>
+  <p class="src"><strong>Bestätigt:</strong> Marktzahlen ZZF/IVH „Deutscher Heimtiermarkt 2025" (€7 Mrd. / Fertignahrung €4,3 Mrd. +0,3 % / Hund €1,8 Mrd. −0,3 % / Katze €2,3 Mrd. +1,3 % / Online €1,5 Mrd.);
+  DTC-ROAS ~2,87 (Triple Whale 2025). <strong>Wettbewerb:</strong> Butternut Box (~£280 Mio. Funding, DE-Eintritt 2024), tails.com (Nestlé Purina), Tasty Petfood (Launch 02/2026), Fressnapf (€3,7 Mrd., 64 % Loyalty-Umsatz).
+  <strong>Als Richtwert (Aggregatoren, methodisch uneinheitlich — mit Vorsicht):</strong> Pet-DTC-CAC ~€55–85 blended; LTV:CAC-Ziel 3:1–5:1; Referral 40–70 % günstiger als Paid, +16 % LTV; Pause/Skip senkt Cancellations 20–40 %; Dunning holt 55–65 % des unfreiwilligen Churns; Gratisversand-Schwelle ~+30 % AOV; Supplement-Markt +5–7 % CAGR.
+  Die exakten Absolutwerte einzelner CAC-/Churn-Benchmarks stammen aus US-lastigen Vendor-Quellen und wurden im Recherche-Prozess teils als „dubious" markiert — für Steuerung gelten unsere eigenen DWH-Zahlen.</p>
+  <h4>Interner Strategiestand</h4>
+  <p class="src">CEO-Direktive Content-Personalisierung = Prio 1 (Billenkamp, 15.06.2026) · offenes Action-Item „hohe Neukunden-Kosten" (Monday-Kickoff 29.06.2026) · Strategie-Review Berlin 03.07.2026 ·
+  gebaute Assets: Knowly-KG (9623/9625) + DUX (9624) + Review-Sidecar (9626, 49.142 Reviews) + cms-bridge (live) + MMP-Landings + Weight-Manager + Micro-Influencer-Pipeline.</p>
+  <p class="src">Recherche &amp; Analyse: Agent K (COO), Multi-Agenten-Recherche-Workflow (6 Web-Achsen mit adversarialer Verifikation + 2 interne Repo-Analysen) + direkte Metabase-Abfragen. 01.07.2026.</p>
+</section>
+
+<footer>
+  <strong>PETS DELI</strong> · CAC &amp; Growth Strategy · Vertraulich/Intern · petsdeli.de<br>
+  © 2026 Pets Deli Tonius GmbH — Analyse Agent K. Zahlen: Snowflake-DWH, Stand Juli 2026.
+</footer>
+
+</div>
+</body>
+</html>
